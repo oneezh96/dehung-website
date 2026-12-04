@@ -445,20 +445,24 @@ img.split__img { width: 100%; object-fit: cover; }
   --footer-line: rgba(255, 255, 255, 0.22);
   background: var(--logo-gray);
 }
-.site-footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 40px;
-  padding-bottom: 40px;
+/* three columns (brand / contact / site map), then a thin copyright bar */
+.site-footer__main {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  gap: 48px;
+  padding-top: 80px;
+  padding-bottom: 64px;
 }
-.site-footer__brand { display: flex; align-items: center; gap: 16px; }
-.site-footer__brand img { width: auto; height: 28px; }
-.site-footer p,
-.site-footer a { font-size: 12px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.88); text-decoration: none; }
-.site-footer nav ul { display: flex; gap: 32px; }
-.site-footer a { transition: color 0.3s; }
+.site-footer__brand img { width: auto; height: 32px; }
+.site-footer__name { margin-top: 20px; font-size: 15px; font-weight: 500; letter-spacing: 0.16em; color: var(--color-white); }
+.site-footer__tagline { margin-top: 8px; font-size: 13px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.75); }
+.site-footer__heading { margin-bottom: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; color: rgba(255, 255, 255, 0.6); }
+.site-footer__contact { font-style: normal; font-size: 14px; line-height: 2.1; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.9); }
+.site-footer nav ul { display: flex; flex-direction: column; gap: 6px; }
+.site-footer a { font-size: 14px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; }
+.site-footer__bar { border-top: 1px solid var(--footer-line); }
+.site-footer__bar .section { padding-top: 20px; padding-bottom: 20px; }
+.site-footer__bar p { font-size: 11px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); }
 .site-footer a:hover,
 .site-footer a:focus-visible { color: var(--logo-white); }
 .site-footer a:focus-visible { outline: 2px solid var(--logo-white); outline-offset: 4px; }
@@ -1330,13 +1334,10 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .cta-band__inner { padding-top: 80px; padding-bottom: 80px; row-gap: 32px; }
   .cta-band__graphic { display: none; }
   /* footer: links in two even columns first, then the copyright under a thin rule */
-  .site-footer__inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 48px; }
-  .site-footer nav { order: -1; }
+  /* footer stacks: brand, contact, then the site map in two columns */
+  .site-footer__main { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; padding-bottom: 40px; }
   .site-footer nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .site-footer nav a { display: block; padding: 10px 0; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
-  .site-footer__brand { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--footer-line); gap: 12px; }
-  .site-footer__brand img { height: 22px; }
-  .site-footer__brand p { font-size: 11px; }
+  .site-footer nav a { display: block; padding: 8px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
