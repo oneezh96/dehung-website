@@ -167,9 +167,9 @@ if (navToggle && nav) {
   });
 }
 
-// Header over dark sections (home hero, navy CTA band): switch the nav to light text.
+// Header over dark sections (heroes, navy CTA band, navy footer): switch the nav to light text.
 const header = document.querySelector(".site-header");
-const darkSections = document.querySelectorAll(".hero, .cta-band");
+const darkSections = document.querySelectorAll(".hero, .cta-band, .site-footer");
 if (header && darkSections.length) {
   let ticking = false;
   const update = () => {
