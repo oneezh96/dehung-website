@@ -1177,19 +1177,32 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .sector-tab .text-body { opacity: 1; transform: none; color: var(--logo-gray); text-wrap: pretty; }
   .sector-tab .h4 { margin-bottom: 6px; }
   .services__list { flex-wrap: wrap; gap: 24px; }
+  /* narrower screens: wrap Chinese headings and lead text only at punctuation (，、。) so words
+     are not split and no line ends with one or two orphan characters; anywhere-break is the fallback */
+  .h1, .h2, .h3, .text-large { word-break: keep-all; overflow-wrap: anywhere; }
+  /* footer: brand across the top, contact and site map side by side under it */
+  .site-footer__main { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .site-footer__brand { grid-column: 1 / -1; }
   .system--reverse .split__img { order: 0; }
   .split__img { height: 400px; }
   .brand-grid { grid-template-columns: repeat(2, 1fr); }
-  .fields { height: 520px; }
+  /* inset to the page edges like the rest of the content (full-bleed only on desktop) */
+  .fields { height: 520px; margin-left: var(--gutter); margin-right: var(--gutter); }
   .systems { grid-template-columns: 1fr; }
-  .contact { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; min-height: 0; }
   .contact__graphic { display: none; }
   .contact__intro, .contact__form-wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .contact__form-wrap { padding-top: 72px; }
   .systems__index { display: none; }
   .system__img { height: 400px; }
+  /* title over text: the side-by-side columns are too narrow for the longest system name here */
+  .system__text { grid-template-columns: 1fr; row-gap: 24px; margin-top: 40px; }
   .system-card { padding: 40px 24px 32px; }
-  .field-panel__body { left: 32px; right: 144px; bottom: 32px; }
-  .field-panel__mark { right: 32px; bottom: 32px; }
+  /* the open panel is narrower here: logo moves to the empty top-right corner so the caption gets
+     the full width, and the caption wraps normally instead of only at punctuation */
+  .field-panel__body { left: 32px; right: 32px; bottom: 32px; }
+  .field-panel__body .text-large { word-break: normal; text-wrap: pretty; }
+  .field-panel__mark { top: 32px; right: 28px; bottom: auto; height: 26px; }
   .cta-band__graphic { opacity: 0.4; }
 }
 @media (max-width: 900px) {
@@ -1269,25 +1282,19 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .practice .split__img { order: 3; margin-top: 32px; }
   .practice .case { order: 4; padding-top: 32px; }
   .practice .case .btn { margin-top: 24px; }
-  /* on narrow screens, wrap Chinese headings and lead text only at punctuation (，、。) so words
-     are not split and no line ends with one or two orphan characters; anywhere-break is the fallback */
-  .h1, .h2, .h3, .text-large { word-break: keep-all; overflow-wrap: anywhere; }
-  /* 好的設計: the five cards become a compact list — small icon, name, thin rules — matching the
-     場域 list below, and the heading aligns left like every other section on the phone */
+  /* 好的設計: five equal tiles side by side, three then two centred, icon over name, so they read
+     as parallel services rather than steps; the heading aligns left like every other phone section */
   .services { text-align: left; }
-  .services__list { flex-direction: column; flex-wrap: nowrap; gap: 0; margin-top: 32px; }
+  .services__list { justify-content: center; gap: 10px; margin-top: 32px; }
   .service-card {
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    gap: 20px;
-    width: auto;
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 12px;
+    width: calc((100% - 20px) / 3);
     height: auto;
-    padding: 16px 0;
-    border: 0;
-    border-top: 1px solid var(--color-border);
-    background: none;
+    padding: 20px 4px 16px;
   }
-  .service-card:last-child { border-bottom: 1px solid var(--color-border); }
+  .service-card .h4 { font-size: 13px; letter-spacing: 0.06em; text-align: center; }
   .service-card img { width: 40px; height: 40px; margin-top: 0; }
   .split__img { height: 280px; }
   .page-intro { padding-top: calc(var(--header-h) + 72px); }
@@ -1296,7 +1303,6 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .case-item__toggle, .case-next { grid-template-columns: 64px 1fr auto; padding: 28px 0; }
   .case-item__body { margin-top: 32px; }
   .case-item.is-open .case-item__inner { padding-bottom: 40px; }
-  .contact { grid-template-columns: 1fr; min-height: 0; }
   .contact__intro { padding: calc(var(--header-h) + 88px) var(--gutter) 64px; }
   .contact__graphic { display: none; }
   .contact__form-wrap { padding: 56px var(--gutter) 96px; }
@@ -1308,7 +1314,7 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .system-card img { width: 88px; height: 88px; margin-bottom: 24px; }
   .system__img { height: 260px; }
   .system__media { --frame: 12px; }
-  .system__text { grid-template-columns: 1fr; row-gap: 24px; margin-top: 32px; }
+  .system__text { margin-top: 32px; }
   .system__num { font-size: 48px; }
   .fields { flex-direction: column; height: auto; margin-top: 32px; }
   .field-panel { flex: none; height: 72px; transition: height 0.6s var(--ease); }
