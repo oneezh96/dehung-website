@@ -1329,10 +1329,17 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .cta-band__inner { padding-top: 80px; padding-bottom: 80px; row-gap: 32px; }
   .cta-band__graphic { display: none; }
   /* footer: links in two even columns first, then the copyright under a thin rule */
-  /* footer stacks: brand, contact, then the site map in two columns */
-  .site-footer__main { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; padding-bottom: 40px; }
-  .site-footer nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .site-footer nav a { display: block; padding: 8px 0; }
+  /* minimal phone footer: logo and name on one line, then contact; the site map and tagline are
+     dropped since the menu already carries the same links */
+  .site-footer__main { grid-template-columns: 1fr; gap: 20px; padding-top: 40px; padding-bottom: 32px; }
+  .site-footer__brand { display: flex; align-items: center; gap: 12px; }
+  .site-footer__brand img { height: 24px; }
+  .site-footer__name { margin-top: 0; font-size: 13px; }
+  .site-footer__tagline,
+  .site-footer__heading,
+  .site-footer nav { display: none; }
+  .site-footer__contact { font-size: 13px; line-height: 2; }
+  .site-footer__bar .section { padding-top: 16px; padding-bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
