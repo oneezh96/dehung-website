@@ -486,6 +486,16 @@ img.split__img { width: 100%; object-fit: cover; }
     rgba(34, 34, 34, 0.58) 55%,
     rgba(34, 34, 34, 0.86) 100%);
 }
+/* inner pages: one staircase photo, a different crop per page, all in gray under a navy wash so
+   they read as one series and stay distinct from the colour photo on the home page */
+.hero--motif .hero__bg { filter: grayscale(1) contrast(1.08); }
+.hero--motif::before {
+  background: linear-gradient(to bottom,
+    rgba(21, 69, 100, 0.82) 0%,
+    rgba(21, 69, 100, 0.62) 35%,
+    rgba(21, 69, 100, 0.7) 60%,
+    rgba(16, 40, 58, 0.92) 100%);
+}
 .hero__inner {
   position: relative;
   display: flex;
