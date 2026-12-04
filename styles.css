@@ -998,8 +998,12 @@ img.split__img { width: 100%; object-fit: cover; }
 }
 /* the blur under the header would smear the navy panel into the light half — keep the tint, drop the blur here */
 body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* text on top, the line graphic below it filling whatever height is left (up to 440px), so the
+   two never overlap however short the window */
 .contact__panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--logo-navy);
   color: var(--logo-white);
@@ -1007,12 +1011,30 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
 .contact__intro {
   position: relative;
   z-index: 1;
-  padding: calc(var(--header-h) + 120px) var(--media-gap) 120px var(--edge);
+  padding: calc(var(--header-h) + 120px) var(--media-gap) 48px var(--edge);
 }
 .contact__intro .h1 { color: var(--color-white); }
 .contact__intro .text-large { margin-top: 32px; color: rgba(241, 241, 242, 0.8); }
+/* address, phone, email: small label over each value, thin rules between, in the navy panel */
+.contact__info { margin: 40px 0 0; max-width: 460px; }
+.contact__info div { padding: 16px 0; border-top: 1px solid rgba(241, 241, 242, 0.2); }
+.contact__info div:last-child { border-bottom: 1px solid rgba(241, 241, 242, 0.2); }
+.contact__info dt { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: rgba(241, 241, 242, 0.55); }
+.contact__info dd { margin: 6px 0 0; font-size: 15px; line-height: 1.9; letter-spacing: 0.06em; color: rgba(241, 241, 242, 0.9); }
+.contact__info a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(241, 241, 242, 0.35); transition: border-color 0.3s; }
+.contact__info a:hover,
+.contact__info a:focus-visible { border-color: var(--logo-white); }
 /* the logo drawing, anchored bottom-right so the mark sits in the panel corner */
-.contact__graphic { position: absolute; right: 0; bottom: 0; width: auto; height: 440px; max-width: none; pointer-events: none; }
+.contact__graphic {
+  order: 1; /* after the text, though it comes first in the markup */
+  flex: 0 1 440px;
+  min-height: 0;
+  align-self: flex-end;
+  margin-top: auto;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
 
 .contact__form-wrap { padding: calc(var(--header-h) + 120px) var(--edge) 120px var(--media-gap); }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; max-width: 720px; }
