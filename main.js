@@ -110,7 +110,9 @@ document.querySelectorAll("[data-sectors]").forEach((root) => {
   });
 });
 
-// 實績案例 — slideshow advances on its own; pauses on hover/focus, when the tab is hidden, or with reduced motion.
+// 實績案例 / 合作品牌 hero — slideshow advances on its own; pauses on hover/focus, when the tab is hidden,
+// or with reduced motion. A full-screen hero (data-slideshow="hero") keeps going under the pointer,
+// since the pointer usually rests on it; only focusing a dot pauses it.
 document.querySelectorAll("[data-slideshow]").forEach((root) => {
   const slides = [...root.querySelectorAll(".slideshow__slide")];
   const dots = [...root.querySelectorAll(".slideshow__dot")];
@@ -120,6 +122,8 @@ document.querySelectorAll("[data-slideshow]").forEach((root) => {
 
   const show = (next) => {
     slides.forEach((s, i) => {
+      // the outgoing slide is marked so a sliding slideshow can move it out to the left
+      s.classList.toggle("is-prev", i === current && i !== next);
       s.classList.toggle("is-active", i === next);
       s.toggleAttribute("aria-hidden", i !== next);
     });
@@ -133,8 +137,10 @@ document.querySelectorAll("[data-slideshow]").forEach((root) => {
   };
 
   dots.forEach((dot, i) => dot.addEventListener("click", () => { show(i); start(); }));
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", start);
+  if (root.dataset.slideshow !== "hero") {
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+  }
   root.addEventListener("focusin", stop);
   root.addEventListener("focusout", start);
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));

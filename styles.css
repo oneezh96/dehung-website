@@ -504,7 +504,11 @@ img.split__img { width: 100%; object-fit: cover; }
 .hero--brands::before { display: none; }
 .hero__slides { position: absolute; inset: 0; z-index: 0; }
 .hero--brands .hero__inner { z-index: 1; }
-.hero__slides .slideshow__slide { margin: 0; transition: opacity 1.4s var(--ease); }
+/* slides like a slide deck: the next photo comes in from the right while the current one leaves to
+   the left; slides waiting off-screen jump back to the right with no transition */
+.hero__slides .slideshow__slide { margin: 0; opacity: 1; transform: translateX(100%); transition: none; }
+.hero__slides .slideshow__slide.is-active { transform: none; transition: transform 1.1s var(--ease); }
+.hero__slides .slideshow__slide.is-prev { transform: translateX(-100%); transition: transform 1.1s var(--ease); }
 .hero__slides .slideshow__slide > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__slides .slideshow__slide::after {
   content: "";
@@ -526,6 +530,13 @@ img.split__img { width: 100%; object-fit: cover; }
   height: 44px;
 }
 .hero__brand--wide { height: 20px; }
+/* switch dots under the logo, above the text layer so they stay clickable */
+.hero__dots {
+  left: auto;
+  right: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  bottom: 80px;
+  z-index: 2;
+}
 
 /* a faint shadow keeps white type legible where it crosses the bright metal */
 .hero--motif .hero__inner { text-shadow: 0 1px 14px rgba(16, 40, 58, 0.45); }
@@ -1235,7 +1246,8 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .hero__aside .hero__statement { font-size: 15px; color: var(--logo-white); }
   .hero .btn-group { gap: 12px; }
   /* brand logo drops below the text on phones, clear of the stacked paragraph */
-  .hero__brand { bottom: 40px; height: 32px; }
+  .hero__brand { bottom: 48px; height: 32px; }
+  .hero__dots { bottom: 24px; }
   .hero__brand--wide { height: 15px; }
   /* phone buttons: smaller everywhere so they sit in proportion with 15px body text */
   .btn { height: 40px; gap: 12px; padding: 0 18px; font-size: 12px; }

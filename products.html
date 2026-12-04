@@ -31,10 +31,10 @@
   <main>
     <!-- Hero：與其他頁同一套 -->
     <!-- 三個品牌輪播（main.js 的 slideshow）：每張照片配該品牌官方反白 logo，logo 不被遮罩壓暗 -->
-    <section class="hero hero--brands" data-slideshow aria-roledescription="輪播" aria-label="合作品牌實景">
+    <section class="hero hero--brands" data-slideshow="hero" aria-roledescription="輪播" aria-label="合作品牌實景">
       <div class="hero__slides">
         <figure class="slideshow__slide is-active">
-          <img src="assets/heroes/products-altro.jpg" alt="Altro 地材與牆面實景：綠色休憩角落" fetchpriority="high" />
+          <img src="assets/heroes/products-altro.jpg" alt="Altro 地材實景：休憩角落前的灰色地坪" fetchpriority="high" style="object-position: center bottom" />
           <img class="hero__brand" src="assets/brands/altro-reversed.svg" alt="Altro" width="137" height="55" />
         </figure>
         <figure class="slideshow__slide" aria-hidden="true">
@@ -45,6 +45,11 @@
           <img src="assets/heroes/products-armstrong-ceiling.jpg" alt="Armstrong Ceiling 吸音天花板實景" />
           <img class="hero__brand" src="assets/brands/armstrong-ceiling-reversed.png" alt="Armstrong Ceiling Solutions" width="673" height="220" />
         </figure>
+      </div>
+      <div class="slideshow__dots hero__dots">
+        <button type="button" class="slideshow__dot" aria-label="Altro" aria-current="true"></button>
+        <button type="button" class="slideshow__dot" aria-label="Armstrong Flooring"></button>
+        <button type="button" class="slideshow__dot" aria-label="Armstrong Ceiling"></button>
       </div>
       <div class="section hero__inner">
         <h1 class="h1">我們合作的品牌</h1>
