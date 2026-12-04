@@ -591,36 +591,31 @@ img.split__img { width: 100%; object-fit: cover; }
   margin-top: -40px;
   text-align: right;
 }
-/* scroll cue, no words: two hairline chevrons that light up one after the other and drift down,
-   a quiet ripple pointing the way */
+/* scroll cue, no words or arrows: a hairline draws itself downward, then lets go from the top,
+   like a single pen stroke pointing the way */
 .hero__scroll {
   position: absolute;
   left: 50%;
-  bottom: 32px;
+  bottom: 24px;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  transform: translateX(-50%);
+  width: 1px;
+  height: 56px;
   pointer-events: none;
 }
-.hero__scroll::before,
 .hero__scroll::after {
   content: "";
-  width: 10px;
-  height: 10px;
-  border-right: 1px solid rgba(241, 241, 242, 0.8);
-  border-bottom: 1px solid rgba(241, 241, 242, 0.8);
-  transform: rotate(45deg);
-  animation: hero-scroll 2.8s ease-in-out infinite;
+  position: absolute;
+  inset: 0;
+  background: rgba(241, 241, 242, 0.75);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: hero-scroll 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.hero__scroll::after { animation-delay: 0.35s; }
 @keyframes hero-scroll {
-  0%   { opacity: 0; transform: translateY(-4px) rotate(45deg); }
-  35%  { opacity: 1; }
-  70%  { opacity: 0; transform: translateY(6px) rotate(45deg); }
-  100% { opacity: 0; transform: translateY(6px) rotate(45deg); }
+  0%     { transform: scaleY(0); transform-origin: top; }
+  45%    { transform: scaleY(1); transform-origin: top; }
+  55%    { transform: scaleY(1); transform-origin: bottom; }
+  100%   { transform: scaleY(0); transform-origin: bottom; }
 }
 
 .services { text-align: center; }
@@ -1336,6 +1331,5 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .sector-tab .text-body { transform: none; }
-  .hero__scroll::before,
-  .hero__scroll::after { opacity: 0.8; transform: rotate(45deg); }
+  .hero__scroll::after { transform: none; }
 }
