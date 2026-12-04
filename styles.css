@@ -587,27 +587,43 @@ img.split__img { width: 100%; object-fit: cover; }
   margin-top: -40px;
   text-align: right;
 }
-/* scroll cue: a thin line with a light segment travelling down */
+/* scroll cue: a small spaced-out SCROLL label over a hairline chevron that drifts down and fades,
+   like a slow breath */
 .hero__scroll {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  width: 1px;
-  height: 64px;
-  overflow: hidden;
-  background: rgba(241, 241, 242, 0.3);
+  bottom: 28px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero__scroll::before {
+  content: "SCROLL";
+  padding-left: 0.4em; /* balances the trailing letter-spacing so the word sits centred */
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  color: rgba(241, 241, 242, 0.6);
 }
 .hero__scroll::after {
   content: "";
-  position: absolute;
-  left: 0;
-  top: -24px;
-  width: 1px;
-  height: 24px;
-  background: var(--logo-white);
-  animation: hero-scroll 2.4s var(--ease) infinite;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid rgba(241, 241, 242, 0.75);
+  border-bottom: 1px solid rgba(241, 241, 242, 0.75);
+  transform: rotate(45deg);
+  animation: hero-scroll 2.8s ease-in-out infinite;
 }
-@keyframes hero-scroll { to { transform: translateY(88px); } }
+@keyframes hero-scroll {
+  0%   { opacity: 0; transform: translateY(-4px) rotate(45deg); }
+  35%  { opacity: 1; }
+  70%  { opacity: 0; transform: translateY(6px) rotate(45deg); }
+  100% { opacity: 0; transform: translateY(6px) rotate(45deg); }
+}
 
 .services { text-align: center; }
 .services__list {
@@ -1325,5 +1341,5 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .sector-tab .text-body { transform: none; }
-  .hero__scroll::after { top: 0; }
+  .hero__scroll::after { opacity: 1; transform: rotate(45deg); }
 }
