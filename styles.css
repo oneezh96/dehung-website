@@ -591,37 +591,31 @@ img.split__img { width: 100%; object-fit: cover; }
   margin-top: -40px;
   text-align: right;
 }
-/* scroll cue: a small spaced-out SCROLL label over a hairline chevron that drifts down and fades,
-   like a slow breath */
+/* scroll cue, no words: two hairline chevrons that light up one after the other and drift down,
+   a quiet ripple pointing the way */
 .hero__scroll {
   position: absolute;
   left: 50%;
-  bottom: 28px;
+  bottom: 32px;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   transform: translateX(-50%);
   pointer-events: none;
 }
-.hero__scroll::before {
-  content: "SCROLL";
-  padding-left: 0.4em; /* balances the trailing letter-spacing so the word sits centred */
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.4em;
-  color: rgba(241, 241, 242, 0.6);
-}
+.hero__scroll::before,
 .hero__scroll::after {
   content: "";
-  width: 9px;
-  height: 9px;
-  border-right: 1px solid rgba(241, 241, 242, 0.75);
-  border-bottom: 1px solid rgba(241, 241, 242, 0.75);
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid rgba(241, 241, 242, 0.8);
+  border-bottom: 1px solid rgba(241, 241, 242, 0.8);
   transform: rotate(45deg);
   animation: hero-scroll 2.8s ease-in-out infinite;
 }
+.hero__scroll::after { animation-delay: 0.35s; }
 @keyframes hero-scroll {
   0%   { opacity: 0; transform: translateY(-4px) rotate(45deg); }
   35%  { opacity: 1; }
@@ -1342,5 +1336,6 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .sector-tab .text-body { transform: none; }
-  .hero__scroll::after { opacity: 1; transform: rotate(45deg); }
+  .hero__scroll::before,
+  .hero__scroll::after { opacity: 0.8; transform: rotate(45deg); }
 }
