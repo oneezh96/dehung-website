@@ -265,6 +265,16 @@ img { display: block; }
 .split__intro { margin-top: 24px; }
 .split__foot { margin-top: auto; padding-top: 48px; }
 .split__img { height: 480px; }
+
+/* one tone for every content photo: a touch darker so bright white spaces don't glare against the
+   page. Logos, icons and the heroes (which have their own shade) are left alone. */
+:root { --photo-tone: brightness(0.9) contrast(1.03); }
+img.split__img,
+img.system__img,
+img.brand-card__img,
+.sector-panel img,
+.field-panel__media img,
+.case-item__img img { filter: var(--photo-tone); }
 img.split__img { width: 100%; object-fit: cover; }
 
 /* 實績案例 slideshow: images crossfade on a timer; dots jump to a slide */
@@ -430,11 +440,10 @@ img.split__img { width: 100%; object-fit: cover; }
 .cta-band .text-large { margin-top: 24px; color: rgba(241, 241, 242, 0.8); }
 
 /* ---------- Footer ---------- */
-/* one step deeper than the navy band above, with a faint rule, so the two read as one dark base */
+/* the logo's dark gray, stepping down from the navy band above; the logo keeps its own colours */
 .site-footer {
-  --footer-line: rgba(241, 241, 242, 0.14);
-  background: #0f3249;
-  border-top: 1px solid var(--footer-line);
+  --footer-line: rgba(255, 255, 255, 0.22);
+  background: var(--logo-gray);
 }
 .site-footer__inner {
   display: flex;
@@ -445,10 +454,9 @@ img.split__img { width: 100%; object-fit: cover; }
   padding-bottom: 40px;
 }
 .site-footer__brand { display: flex; align-items: center; gap: 16px; }
-/* the icon's navy block would vanish on navy, so it shows in off-white here */
-.site-footer__brand img { width: auto; height: 28px; filter: brightness(0) invert(1); opacity: 0.85; }
+.site-footer__brand img { width: auto; height: 28px; }
 .site-footer p,
-.site-footer a { font-size: 12px; letter-spacing: 0.12em; color: rgba(241, 241, 242, 0.6); text-decoration: none; }
+.site-footer a { font-size: 12px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.88); text-decoration: none; }
 .site-footer nav ul { display: flex; gap: 32px; }
 .site-footer a { transition: color 0.3s; }
 .site-footer a:hover,
@@ -1309,7 +1317,7 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .site-footer__inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 48px; }
   .site-footer nav { order: -1; }
   .site-footer nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .site-footer nav a { display: block; padding: 10px 0; font-size: 13px; color: rgba(241, 241, 242, 0.75); }
+  .site-footer nav a { display: block; padding: 10px 0; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
   .site-footer__brand { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--footer-line); gap: 12px; }
   .site-footer__brand img { height: 22px; }
   .site-footer__brand p { font-size: 11px; }
