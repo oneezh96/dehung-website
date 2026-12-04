@@ -788,7 +788,28 @@ img.split__img { width: 100%; object-fit: cover; }
 
 .system { scroll-margin-top: calc(var(--header-h) + 48px); }
 .system + .system { margin-top: var(--space-section); }
-.system__img { height: 520px; width: 100%; object-fit: cover; }
+.system__img { position: relative; z-index: 1; height: 520px; width: 100%; object-fit: cover; }
+/* drawing-sheet frame: a hairline outline offset down-right behind the photo, and the short navy
+   rule (as under the 01 numbers) sitting on its top-left corner */
+.system__media { --frame: 20px; position: relative; margin: 0 var(--frame) var(--frame) 0; }
+.system__media::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame) calc(-1 * var(--frame)) calc(-1 * var(--frame)) var(--frame);
+  border: 1px solid var(--logo-gray-light);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.system__media::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  z-index: 2;
+  width: 40px;
+  height: 2px;
+  background: var(--logo-navy);
+}
 .system__text {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -1181,6 +1202,7 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .system-cards li:last-child .system-card { border-bottom: 1px solid var(--logo-gray-light); }
   .system-card img { width: 88px; height: 88px; margin-bottom: 24px; }
   .system__img { height: 260px; }
+  .system__media { --frame: 12px; }
   .system__text { grid-template-columns: 1fr; row-gap: 24px; margin-top: 32px; }
   .system__num { font-size: 48px; }
   .fields { flex-direction: column; height: auto; margin-top: 32px; }
