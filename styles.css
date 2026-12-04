@@ -499,6 +499,34 @@ img.split__img { width: 100%; object-fit: cover; }
       rgba(21, 69, 100, 0.48) 55%,
       rgba(21, 69, 100, 0.78) 100%);
 }
+/* 合作品牌: the three brand photos crossfade behind the text (main.js slideshow). Each slide has
+   its own shade, with the brand's logo on top of it so the logo is never dimmed. */
+.hero--brands::before { display: none; }
+.hero__slides { position: absolute; inset: 0; z-index: 0; }
+.hero--brands .hero__inner { z-index: 1; }
+.hero__slides .slideshow__slide { margin: 0; transition: opacity 1.4s var(--ease); }
+.hero__slides .slideshow__slide > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__slides .slideshow__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(34, 34, 34, 0.7) 0%,
+    rgba(34, 34, 34, 0.45) 30%,
+    rgba(34, 34, 34, 0.55) 55%,
+    rgba(34, 34, 34, 0.85) 100%);
+}
+/* logo sits on the bottom line of the text, aligned to the page's right content edge */
+.hero__brand {
+  position: absolute;
+  z-index: 1;
+  right: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  bottom: 112px;
+  width: auto;
+  height: 44px;
+}
+.hero__brand--wide { height: 20px; }
+
 /* a faint shadow keeps white type legible where it crosses the bright metal */
 .hero--motif .hero__inner { text-shadow: 0 1px 14px rgba(16, 40, 58, 0.45); }
 .hero__inner {
@@ -1206,6 +1234,9 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .hero__aside .text-large { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
   .hero__aside .hero__statement { font-size: 15px; color: var(--logo-white); }
   .hero .btn-group { gap: 12px; }
+  /* brand logo drops below the text on phones, clear of the stacked paragraph */
+  .hero__brand { bottom: 40px; height: 32px; }
+  .hero__brand--wide { height: 15px; }
   /* phone buttons: smaller everywhere so they sit in proportion with 15px body text */
   .btn { height: 40px; gap: 12px; padding: 0 18px; font-size: 12px; }
   /* 專案實踐: heading and intro, then the photo, then the case — same order as the 場域 section */
