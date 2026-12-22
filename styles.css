@@ -482,8 +482,8 @@ img.split__img { width: 100%; object-fit: cover; }
 /* three columns (brand / contact / site map), then a thin copyright bar */
 .site-footer__main {
   display: grid;
-  grid-template-columns: 4fr 4fr 3fr 3fr;
-  gap: 48px;
+  grid-template-columns: 3.5fr 4fr 2.5fr 4fr;
+  gap: 56px;
   padding-top: 80px;
   padding-bottom: 64px;
 }
@@ -495,9 +495,9 @@ img.split__img { width: 100%; object-fit: cover; }
 .site-footer nav ul { display: flex; flex-direction: column; gap: 6px; }
 .site-footer a { font-size: 14px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; }
 /* social QR codes (desktop only — on tablets and phones they are links on the contact page) */
-.site-footer__qrs { display: flex; gap: 24px; }
-.site-footer__qrs a { display: flex; flex-direction: column; gap: 10px; font-size: 11px; letter-spacing: 0.16em; }
-.site-footer__qrs img { width: 72px; height: 72px; }
+.site-footer__qrs { display: flex; gap: 40px; margin-top: 4px; }
+.site-footer__qrs a { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.2em; }
+.site-footer__qrs img { width: 84px; height: 84px; }
 .site-footer__bar { border-top: 1px solid var(--footer-line); }
 .site-footer__bar .section { padding-top: 20px; padding-bottom: 20px; }
 .site-footer__bar p { font-size: 11px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); }
