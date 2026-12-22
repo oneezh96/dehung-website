@@ -1136,10 +1136,11 @@ img.split__img { width: 100%; object-fit: cover; }
 .contact__info {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
+  column-gap: 0;          /* no gap, so the rules above phone and email run as one unbroken line */
   margin: 56px 0 0;
   max-width: 480px;
 }
+.contact__info div:nth-child(2) { padding-right: 40px; }
 .contact__info div { padding: 24px 0; border-top: 1px solid rgba(241, 241, 242, 0.2); }
 .contact__info div:first-child,
 .contact__info div:last-child { grid-column: 1 / -1; }
