@@ -1151,21 +1151,21 @@ img.split__img { width: 100%; object-fit: cover; }
 .contact__info a:hover,
 .contact__info a:focus-visible { border-color: var(--logo-white); }
 /* Facebook / LINE: small outline icons (thin strokes, like the line drawing in the panel) + links */
-.contact__info .contact__social { display: flex; gap: 28px; margin-top: 14px; }
+.contact__info .contact__social { display: flex; gap: 28px; margin-top: 16px; }
 .contact__info .contact__link { display: inline-flex; border-bottom: 0; }
 .contact__icon {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3;
+  stroke-width: 1.1;      /* thinner as the icon grows, so it keeps the fine-line look */
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.8;
   transition: opacity 0.3s;
 }
-.contact__icon-type { stroke-width: 1.1; }
+.contact__icon-type { stroke-width: 1; }
 /* icon only: the name stays for screen readers */
 .contact__link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact__link:hover .contact__icon,
