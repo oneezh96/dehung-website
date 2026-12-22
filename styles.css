@@ -1113,18 +1113,28 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
 .contact__intro .h1 { color: var(--color-white); }
 .contact__intro .text-large { margin-top: 32px; color: rgba(241, 241, 242, 0.8); }
 /* address, phone, email: small label over each value, thin rules between, in the navy panel */
-.contact__info { margin: 40px 0 0; max-width: 460px; }
-.contact__info div { padding: 16px 0; border-top: 1px solid rgba(241, 241, 242, 0.2); }
+/* two columns: address and social span the width, phone and email share a row */
+.contact__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  margin: 56px 0 0;
+  max-width: 480px;
+}
+.contact__info div { padding: 24px 0; border-top: 1px solid rgba(241, 241, 242, 0.2); }
+.contact__info div:first-child,
+.contact__info div:last-child { grid-column: 1 / -1; }
 .contact__info div:last-child { border-bottom: 1px solid rgba(241, 241, 242, 0.2); }
 .contact__info dt { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: rgba(241, 241, 242, 0.55); }
-.contact__info dd { margin: 6px 0 0; font-size: 15px; line-height: 1.9; letter-spacing: 0.06em; color: rgba(241, 241, 242, 0.9); }
+.contact__info dd { margin: 10px 0 0; font-size: 15px; line-height: 1.9; letter-spacing: 0.06em; color: rgba(241, 241, 242, 0.9); }
 .contact__info a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(241, 241, 242, 0.35); transition: border-color 0.3s; }
 .contact__info a:hover,
 .contact__info a:focus-visible { border-color: var(--logo-white); }
 /* Facebook / LINE: QR codes drawn in the logo palette (navy on off-white), each also a link for phones */
-.contact__info .contact__social { display: flex; gap: 32px; margin-top: 14px; }
-.contact__info .contact__qr { display: flex; flex-direction: column; gap: 10px; border-bottom: 0; }
-.contact__qr img { width: 104px; height: 104px; transition: transform 0.4s var(--ease); }
+.contact__info .contact__social { display: flex; gap: 48px; margin-top: 18px; }
+.contact__info .contact__qr { display: flex; flex-direction: column; gap: 14px; border-bottom: 0; }
+.contact__icon { display: none; }
+.contact__qr img { width: 92px; height: 92px; transition: transform 0.4s var(--ease); }
 .contact__qr span { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: rgba(241, 241, 242, 0.55); transition: color 0.3s; }
 .contact__qr:hover img,
 .contact__qr:focus-visible img { transform: translateY(-3px); }
@@ -1286,6 +1296,15 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .site-header:has(.site-nav.is-open)::before { opacity: 0; }
 }
 @media (max-width: 720px) {
+  /* contact: one column on phones (the email is too long to share a row) */
+  .contact__info { grid-template-columns: 1fr; margin-top: 40px; }
+  .contact__info div { padding: 20px 0; }
+  /* phones can't scan their own screen: show Facebook / LINE as plain links, like phone and email */
+  .contact__info .contact__social { gap: 32px; margin-top: 10px; }
+  .contact__qr img { display: none; }
+  .contact__info .contact__qr { flex-direction: row; align-items: center; gap: 10px; }
+  .contact__icon { display: block; width: 22px; height: 22px; color: var(--logo-white); }
+  .contact__qr span { border-bottom: 1px solid rgba(241, 241, 242, 0.35); font-size: 15px; font-weight: 400; line-height: 1.9; letter-spacing: 0.06em; color: rgba(241, 241, 242, 0.9); }
   :root { --gutter: 20px; --space-section: 96px; --header-h: 72px; }
   .h1 { font-size: 28px; }
   .h2 { font-size: 24px; }
