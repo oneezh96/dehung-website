@@ -1093,8 +1093,23 @@ img.split__img { width: 100%; object-fit: cover; }
   grid-template-columns: 5fr 7fr;
   min-height: 100svh;
 }
-/* the blur under the header would smear the navy panel into the light half — keep the tint, drop the blur here */
-body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* split screen: one blurred tint would smear the navy panel's edge into the light half, so the tint is
+   split at the panel edge (5/12) — each half blurs only what is under it */
+@media (min-width: 1101px) {
+  body:has(.contact) .site-header::before { right: calc(100% * 7 / 12); }
+  body:has(.contact) .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -40px calc(100% * 5 / 12);
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(116, 116, 116, 0.2), rgba(116, 116, 116, 0));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    pointer-events: none;
+  }
+}
 /* text on top, the line graphic below it filling whatever height is left (up to 440px), so the
    two never overlap however short the window */
 .contact__panel {
