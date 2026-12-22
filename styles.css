@@ -482,7 +482,7 @@ img.split__img { width: 100%; object-fit: cover; }
 /* three columns (brand / contact / site map), then a thin copyright bar */
 .site-footer__main {
   display: grid;
-  grid-template-columns: 5fr 4fr 3fr;
+  grid-template-columns: 4fr 4fr 3fr 3fr;
   gap: 48px;
   padding-top: 80px;
   padding-bottom: 64px;
@@ -494,6 +494,10 @@ img.split__img { width: 100%; object-fit: cover; }
 .site-footer__contact { font-style: normal; font-size: 14px; line-height: 2.1; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.9); }
 .site-footer nav ul { display: flex; flex-direction: column; gap: 6px; }
 .site-footer a { font-size: 14px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: color 0.3s; }
+/* social QR codes (desktop only — on tablets and phones they are links on the contact page) */
+.site-footer__qrs { display: flex; gap: 24px; }
+.site-footer__qrs a { display: flex; flex-direction: column; gap: 10px; font-size: 11px; letter-spacing: 0.16em; }
+.site-footer__qrs img { width: 72px; height: 72px; }
 .site-footer__bar { border-top: 1px solid var(--footer-line); }
 .site-footer__bar .section { padding-top: 20px; padding-bottom: 20px; }
 .site-footer__bar p { font-size: 11px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); }
@@ -1145,17 +1149,27 @@ img.split__img { width: 100%; object-fit: cover; }
 .contact__info a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(241, 241, 242, 0.35); transition: border-color 0.3s; }
 .contact__info a:hover,
 .contact__info a:focus-visible { border-color: var(--logo-white); }
-/* Facebook / LINE: QR codes drawn in the logo palette (navy on off-white), each also a link for phones */
-.contact__info .contact__social { display: flex; gap: 48px; margin-top: 18px; }
-.contact__info .contact__qr { display: flex; flex-direction: column; gap: 14px; border-bottom: 0; }
-.contact__icon { display: none; }
-.contact__qr img { width: 92px; height: 92px; transition: transform 0.4s var(--ease); }
-.contact__qr span { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: rgba(241, 241, 242, 0.55); transition: color 0.3s; }
-.contact__qr:hover img,
-.contact__qr:focus-visible img { transform: translateY(-3px); }
-.contact__qr:hover span,
-.contact__qr:focus-visible span { color: var(--logo-white); }
-.contact__qr:focus-visible { outline: 1px solid var(--logo-white); outline-offset: 6px; }
+/* Facebook / LINE: small outline icons (thin strokes, like the line drawing in the panel) + links */
+.contact__info .contact__social { display: flex; gap: 32px; }
+.contact__info .contact__link { display: inline-flex; align-items: center; gap: 8px; border-bottom: 0; }
+.contact__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.contact__icon-type { stroke-width: 1.1; }
+.contact__link span { font-size: 14px; border-bottom: 1px solid rgba(241, 241, 242, 0.35); transition: border-color 0.3s; }
+.contact__link:hover .contact__icon,
+.contact__link:focus-visible .contact__icon { opacity: 1; }
+.contact__link:hover span,
+.contact__link:focus-visible span { border-color: var(--logo-white); }
 /* the logo drawing, anchored bottom-right so the mark sits in the panel corner */
 .contact__graphic {
   order: 1; /* after the text, though it comes first in the markup */
@@ -1251,6 +1265,7 @@ img.split__img { width: 100%; object-fit: cover; }
   .h1, .h2, .h3, .text-large { word-break: keep-all; overflow-wrap: anywhere; }
   /* footer: brand across the top, contact and site map side by side under it */
   .site-footer__main { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .site-footer__social { display: none; }
   .site-footer__brand { grid-column: 1 / -1; }
   .system--reverse .split__img { order: 0; }
   .split__img { height: 400px; }
@@ -1314,12 +1329,6 @@ img.split__img { width: 100%; object-fit: cover; }
   /* contact: one column on phones (the email is too long to share a row) */
   .contact__info { grid-template-columns: 1fr; margin-top: 40px; }
   .contact__info div { padding: 20px 0; }
-  /* phones can't scan their own screen: show Facebook / LINE as plain links, like phone and email */
-  .contact__info .contact__social { gap: 32px; margin-top: 10px; }
-  .contact__qr img { display: none; }
-  .contact__info .contact__qr { flex-direction: row; align-items: center; gap: 10px; }
-  .contact__icon { display: block; width: 22px; height: 22px; color: var(--logo-white); }
-  .contact__qr span { border-bottom: 1px solid rgba(241, 241, 242, 0.35); font-size: 15px; font-weight: 400; line-height: 1.9; letter-spacing: 0.06em; color: rgba(241, 241, 242, 0.9); }
   :root { --gutter: 20px; --space-section: 96px; --header-h: 72px; }
   .h1 { font-size: 28px; }
   .h2 { font-size: 24px; }
