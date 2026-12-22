@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221b" />
+  <link rel="stylesheet" href="styles.css?v=20261221c" />
 </head>
 <body>
   <header class="site-header">
@@ -60,8 +60,13 @@
       </div>
 
       <div class="contact__form-wrap">
-        <!-- 送出功能尚未串接：把 data-endpoint 填入表單服務的網址（例如 Formspree），就會用它送出 -->
-        <form class="contact-form" data-validate data-endpoint="" novalidate>
+        <!-- 表單經 FormSubmit 寄到 DeHung.Co@gmail.com。第一次送出時 FormSubmit 會寄「啟用確認信」到該信箱，
+             點信中的確認按鈕後才會開始收到表單。啟用後可把網址中的 email 換成 FormSubmit 提供的隨機代碼，避免信箱外露。 -->
+        <form class="contact-form" data-validate data-endpoint="https://formsubmit.co/ajax/DeHung.Co@gmail.com" novalidate>
+          <input type="hidden" name="_subject" value="德衡國際網站：新的專案諮詢" />
+          <input type="hidden" name="_template" value="table" />
+          <!-- 防垃圾信：真人看不到這一欄，機器人填了就不寄出 -->
+          <input class="contact-form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="contact-form__note"><span aria-hidden="true">*</span> 為必填欄位</p>
           <div class="field">
             <label for="f-name">姓名 <span aria-hidden="true">*</span></label>
@@ -134,6 +139,6 @@
       <div class="section"><p>© 2026 德衡國際 DEHUNG</p></div>
     </div>
   </footer>
-  <script src="main.js?v=20261221b"></script>
+  <script src="main.js?v=20261221c"></script>
 </body>
 </html>

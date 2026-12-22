@@ -1185,6 +1185,8 @@ img.split__img { width: 100%; object-fit: cover; }
 
 .contact__form-wrap { padding: calc(var(--header-h) + 120px) var(--edge) 120px var(--media-gap); }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; max-width: 720px; }
+/* spam trap: off-screen, never seen or reached by visitors */
+.contact-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact-form__note { grid-column: 1 / -1; font-size: 13px; letter-spacing: 0.12em; color: var(--logo-gray); }
 .contact-form__note span,
 .field label span { color: var(--logo-navy); }

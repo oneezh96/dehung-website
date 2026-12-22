@@ -252,7 +252,8 @@ document.querySelectorAll("form[data-validate]").forEach((form) => {
     document.getElementById(el.getAttribute("aria-describedby")).textContent = msg;
     return !msg;
   };
-  const controls = [...form.querySelectorAll("input, textarea")];
+  // visible fields only (not the hidden FormSubmit settings or the spam trap)
+  const controls = [...form.querySelectorAll("input[aria-describedby], textarea[aria-describedby]")];
   // once a field has been flagged, re-check it as the visitor fixes it
   controls.forEach((el) => el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el)));
 
@@ -272,7 +273,9 @@ document.querySelectorAll("form[data-validate]").forEach((form) => {
     status.textContent = "送出中…";
     try {
       const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(res.status);
+      const data = await res.json().catch(() => ({}));
+      // FormSubmit answers 200 with success "false" when it did not deliver (e.g. not yet activated)
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
       form.reset();
       status.textContent = "已收到您的需求，我們會盡快與您聯繫。";
     } catch {
