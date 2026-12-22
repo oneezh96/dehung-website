@@ -179,6 +179,8 @@ if (header && darkSections.length) {
       return r.top <= y && r.bottom >= y;
     });
     header.classList.toggle("is-on-dark", onDark);
+    // home: fades the 德衡國際 / DEHUNG name beside the icon once the page leaves the very top
+    header.classList.toggle("is-scrolled", scrollY > 8);
     ticking = false;
   };
   const onScroll = () => {

@@ -29,7 +29,7 @@
   --gutter: 80px;          /* fixed side margin on every page */
   --media-gap: 80px;       /* gap between an image and its text */
   --space-section: 160px;  /* vertical gap between sections */
-  --header-h: 80px;
+  --header-h: 96px;
 }
 
 /* ---------- Base ---------- */
@@ -112,8 +112,42 @@ img { display: block; }
   height: var(--header-h);
 }
 .site-logo img { width: auto; height: 40px; }
+/* Home only: 德衡國際 / DEHUNG beside the icon, stacked like the official lockup but set in the site's
+   own type (Noto Sans TC + Inter, wide tracking, logo palette). Both lines share one width and together
+   match the icon height. Fades out once the page scrolls (main.js adds .is-scrolled), leaving the icon. */
+.site-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.site-logo__name {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0.5s;
+}
+.site-logo__zh {
+  margin-right: -0.32em; /* drop the trailing tracking so the ink width sets the column width */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.32em;
+  color: var(--logo-white);
+}
+/* letters spread across the full width of 德衡國際, as in the logo */
+.site-logo__en {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--logo-gray-light);
+}
+.site-header.is-scrolled .site-logo__name,
+.site-header:has(.site-nav.is-open) .site-logo__name {
+  opacity: 0;
+  transform: translateX(-8px);
+  visibility: hidden;
+}
 
-.site-nav__list { display: flex; gap: 40px; }
+.site-nav__list { display: flex; gap: 56px; }
 .site-nav a {
   position: relative;
   display: block;
@@ -1242,11 +1276,14 @@ body:has(.contact) .site-header::before { -webkit-backdrop-filter: none; backdro
   .site-header:has(.site-nav.is-open)::before { opacity: 0; }
 }
 @media (max-width: 720px) {
-  :root { --gutter: 20px; --space-section: 96px; --header-h: 64px; }
+  :root { --gutter: 20px; --space-section: 96px; --header-h: 72px; }
   .h1 { font-size: 28px; }
   .h2 { font-size: 24px; }
   .h3 { font-size: 22px; }
   .site-logo img { height: 34px; }
+  .site-logo { gap: 10px; }
+  .site-logo__name { gap: 2px; }
+  .site-logo__zh { font-size: 14px; }
   /* phone heroes: content starts at the same height on every page and the hero grows with it,
      instead of a full-screen block with the text pushed to the bottom */
   .hero { min-height: 0; }
