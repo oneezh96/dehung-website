@@ -103,6 +103,7 @@ content:
                     - { value: public, label: 灰 }
                     - { value: industrial, label: 深藍 }
                     - { value: civil, label: 白 }
+                    - { value: commercial, label: 淺灰（第二組） }
       - name: practice
         label: 專案實踐
         type: object
@@ -158,6 +159,7 @@ content:
                     - { value: public, label: 灰（白色字） }
                     - { value: industrial, label: 深藍（白色字） }
                     - { value: civil, label: 白（深色字） }
+                    - { value: commercial, label: 淺灰（深色字，第二組） }
 
   # ───────── 服務領域 ─────────
   - name: solutions
