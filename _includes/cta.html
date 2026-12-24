@@ -1,0 +1,14 @@
+{%- assign cta = site.data.site.cta -%}
+    <!-- 聯繫 CTA -->
+    <section class="cta-band block">
+      <div class="section two-col cta-band__inner">
+        <img class="cta-band__graphic" src="assets/contact-graphic.svg" alt="" width="1440" height="440" />
+        <div>
+          <h2 class="h3">{% include text.html t=cta.title %}</h2>
+          <p class="text-large">{% include text.html t=cta.text %}</p>
+        </div>
+        <div>
+          <a class="btn btn--inverse" href="contact.html">{{ cta.button | escape }}<span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>

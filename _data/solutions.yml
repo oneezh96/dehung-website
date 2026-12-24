@@ -1,0 +1,33 @@
+hero:
+  image: /assets/heroes/solutions.jpg
+  kicker:
+    - 地板
+    - 天花板
+    - 牆面
+  title: 三大系統
+card_more: 查看系統
+systems:
+  - anchor: floor
+    name: 地板系統
+    icon: /assets/icons/system-floor.svg
+    image: /assets/solutions/floor.jpg
+    alt: 商業廚房後場：淺灰止滑地坪、地面排水溝與衛生牆板
+    position: center 75%
+    text: 每個空間都有不同需求。德衡不以單一品牌思考，而是依據使用需求、預算及生命週期成本，協助客戶配置最適合的地坪系統。我們代理品牌包含英國百品牌Altro, 全球地材領航者Armstrong到最為被廣泛應用的美喆商用地板。我們重視的是個案的全空間地材規劃，讓空間體驗符合使用者需求。
+  - anchor: ceiling
+    name: 天花板系統
+    icon: /assets/icons/system-ceiling.svg
+    image: ""
+    alt: ""
+    position: ""
+    text: |-
+      天花板不只是室內裝修的一部分。它同時影響空間安全、設備整合、施工效率與未來維護。我們提供耐震、吸音、防火及各類商業天花系統，協助不同場域建立更安全、更完整的空間。
+
+      核電廠級別的真綱耐震系統，僅需 6cm 的垂直空間即可實現「耐震 6 強」防護，在強震發生時守護逃生動線，並提升室內淨高。
+  - anchor: wall
+    name: 牆面與相關系統
+    icon: /assets/icons/system-wall.svg
+    image: ""
+    alt: ""
+    position: ""
+    text: 牆面不只是立面。在醫療、商業與工業空間中，它同時影響耐用性、清潔維護及整體介面品質。我們協助不同材料之間的整合，讓整個空間真正成為一個完整系統，涵蓋淺野醫療級抗菌牆板、環球石膏板、矽酸鈣板等材料規劃。

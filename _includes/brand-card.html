@@ -1,0 +1,22 @@
+{%- assign c = include.card -%}
+        <article class="brand-card">
+          {%- if c.image and c.image != "" %}
+          <div class="brand-card__media{% if c.bright %} brand-card__media--bright{% endif %}">
+            <img class="brand-card__img" src="{{ c.image | relative_url }}" alt="{{ c.alt | escape }}" loading="lazy" />
+            {%- if c.logo and c.logo != "" %}
+            <img class="brand-card__mark{% if c.logo_wide %} brand-card__mark--wide{% endif %}" src="{{ c.logo | relative_url }}" alt="" />
+            {%- endif %}
+          </div>
+          {%- else %}
+          <div class="placeholder-img brand-card__img" role="img" aria-label="{% if c.name and c.name != '' %}{{ c.name | escape }}{% else %}{{ c.text | escape }}{% endif %} 產品圖片"></div>
+          {%- endif %}
+          <div class="brand-card__body">
+            {%- if c.name and c.name != "" %}
+            <h3 class="h4">{{ c.name | escape }}</h3>
+            {%- endif %}
+            <p class="text-body">{% include text.html t=c.text %}</p>
+            {%- if c.url and c.url != "" %}
+            <a class="text-link brand-card__link" href="{{ c.url | strip }}" target="_blank" rel="noopener">前往 {{ c.name | escape }} 官網<span class="visually-hidden">（另開新視窗）</span><span class="arrow" aria-hidden="true"></span></a>
+            {%- endif %}
+          </div>
+        </article>

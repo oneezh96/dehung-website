@@ -1,148 +1,76 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- 預覽階段：不讓搜尋引擎收錄。正式上線時刪除這一行，並把 robots.txt 改成允許 -->
-  <meta name="robots" content="noindex, nofollow" />
-  <title>實績案例 | 德衡國際 DEHUNG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221e" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="section site-header__inner">
-      <a class="site-logo" href="index.html"><img src="assets/dh-icon.png" alt="德衡國際 DEHUNG 首頁" width="26" height="40" /></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="主選單">
-        <ul class="site-nav__list">
-          <li><a href="about.html">關於德衡</a></li>
-          <li><a href="solutions.html">服務領域</a></li>
-          <li><a href="products.html">合作品牌</a></li>
-          <li><a href="projects.html" aria-current="page">實績案例</a></li>
-          <li><a href="contact.html">聯繫我們</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
+---
+layout: default
+title: 實績案例
+nav: projects
+---
+{%- assign d = site.data.projects -%}
+    <!-- 內容在 _data/projects.yml（客戶從 Pages CMS 編輯） -->
     <!-- Hero：與其他頁同一套 -->
     <section class="hero hero--photo">
-      <img class="hero__bg" src="assets/heroes/projects.jpg" alt="" fetchpriority="high" />
+      <img class="hero__bg" src="{{ d.hero.image | relative_url }}" alt="" fetchpriority="high" />
       <div class="section hero__inner">
-        <h1 class="h1">從規劃<br />到完整實踐</h1>
+        <h1 class="h1">{% include text.html t=d.hero.title %}</h1>
         <div class="hero__bottom hero__bottom--end">
-          <p class="text-large">每一個專案，都是不同需求的整合<br />德衡參與的不只是材料供應<br />更多時候，我們投入的是前期規劃、整合及現場管理</p>
+          <p class="text-large">{% include text.html t=d.hero.text %}</p>
           <div class="hero__aside">
-            <p class="text-large">我們希望每一個完成的空間<br />都能兼顧美觀、安全與長期使用價值</p>
+            <p class="text-large">{% include text.html t=d.hero.aside %}</p>
           </div>
         </div>
       </div>
       <span class="hero__scroll" aria-hidden="true"></span>
     </section>
 
-    <!-- 案例列表：點擊展開 (main.js)。網址帶 #hospital 會自動展開該案例 -->
+    <!-- 案例列表：點擊展開 (main.js)。網址帶 #案例代號 會自動展開該案例 -->
     <section class="section block case-list" data-cases>
-      <!--
-        新增案例：複製一整段 <article class="case-item"> … </article>，貼在「更多案例」那一列上方，
-        再修改編號、id、分類、名稱、文字和圖片路徑（id 和 aria-controls 要一致）。
-        有了新案例後，把「更多案例陸續更新」的編號改成下一號，或整段刪除。
-      -->
-      <article class="case-item" id="hospital">
+      {%- for c in d.cases %}{% capture anchor %}{{ c.anchor | default: 'case-' }}{% unless c.anchor %}{{ forloop.index }}{% endunless %}{% endcapture %}
+      <article class="case-item" id="{{ anchor }}">
         <h2 class="case-item__heading">
-          <button class="case-item__toggle" type="button" aria-expanded="false" aria-controls="hospital-panel">
-            <span class="number">01</span>
-            <span class="case-item__title"><span class="eyebrow eyebrow--accent">醫療空間 / 地坪工程</span><span class="h3">醫院</span></span>
+          <button class="case-item__toggle" type="button" aria-expanded="false" aria-controls="{{ anchor }}-panel">
+            <span class="number">{% include num.html n=forloop.index %}</span>
+            <span class="case-item__title">{% if c.tag and c.tag != "" %}<span class="eyebrow eyebrow--accent">{{ c.tag | escape }}</span>{% endif %}<span class="h3">{{ c.name | escape }}</span></span>
             <span class="case-item__icon" aria-hidden="true"></span>
           </button>
         </h2>
-        <div class="case-item__panel" id="hospital-panel" role="region" aria-label="醫院">
+        <div class="case-item__panel" id="{{ anchor }}-panel" role="region" aria-label="{{ c.name | escape }}">
           <div class="case-item__inner">
-            <!-- 主圖（16:9）輪播：增減照片時，slide 與下方 dot 的數量要一致 -->
-            <div class="case-item__img slideshow" data-slideshow aria-roledescription="輪播" aria-label="醫院案例照片">
-              <img class="slideshow__slide is-active" src="assets/projects/hospital-1.jpg" alt="臺北醫院院史走廊，完工後的地坪" />
-              <img class="slideshow__slide" src="assets/projects/hospital-2.jpg" alt="臺北醫院行政區走廊，完工後的地坪" style="object-position: center 30%" aria-hidden="true" />
-              <img class="slideshow__slide" src="assets/projects/hospital-3.jpg" alt="臺北醫院樓梯，完工後的地坪與防滑踏步條" aria-hidden="true" />
+            {%- if c.photos.size > 0 %}
+            <!-- 主圖（16:9）輪播 -->
+            <div class="case-item__img slideshow" data-slideshow aria-roledescription="輪播" aria-label="{{ c.name | escape }}案例照片">
+              {%- for ph in c.photos %}
+              <img class="slideshow__slide{% if forloop.first %} is-active{% endif %}" src="{{ ph.image | relative_url }}" alt="{{ ph.alt | escape }}"{% if ph.position and ph.position != "" %} style="object-position: {{ ph.position | escape }}"{% endif %}{% unless forloop.first %} aria-hidden="true"{% endunless %} />
+              {%- endfor %}
+              {%- if c.photos.size > 1 %}
               <div class="slideshow__dots">
-                <button type="button" class="slideshow__dot" aria-label="第 1 張" aria-current="true"></button>
-                <button type="button" class="slideshow__dot" aria-label="第 2 張"></button>
-                <button type="button" class="slideshow__dot" aria-label="第 3 張"></button>
+                {%- for ph in c.photos %}
+                <button type="button" class="slideshow__dot" aria-label="第 {{ forloop.index }} 張"{% if forloop.first %} aria-current="true"{% endif %}></button>
+                {%- endfor %}
               </div>
+              {%- endif %}
             </div>
+            {%- endif %}
             <div class="two-col case-item__body">
-              <p class="text-large case-item__lead">在有限工期與不停業的條件下<br />施工不只是完成安裝<br />更需要兼顧院區營運、環境管理與醫療空間的實際需求</p>
+              <p class="text-large case-item__lead">{% include text.html t=c.lead %}</p>
               <div>
+                {%- if c.meta.size > 0 %}
                 <dl class="case-item__meta">
-                  <div><dt>場域</dt><dd>醫療空間</dd></div>
-                  <div><dt>工程項目</dt><dd>地坪工程</dd></div>
+                  {%- for m in c.meta %}
+                  <div><dt>{{ m.label | escape }}</dt><dd>{{ m.value | escape }}</dd></div>
+                  {%- endfor %}
                 </dl>
-                <p class="text-body">協助醫療空間地坪更新工程，在不中斷院區營運的前提下完成施工，兼顧施工效率、環境管理及醫療空間需求。</p>
+                {%- endif %}
+                <p class="text-body">{% include text.html t=c.text %}</p>
               </div>
             </div>
           </div>
         </div>
       </article>
+      {%- endfor %}
+      {%- if d.more_text and d.more_text != "" %}
       <div class="case-next">
-        <span class="case-next__num">02</span>
-        <p>更多案例陸續更新</p>
+        <span class="case-next__num">{% assign n = d.cases.size | plus: 1 %}{% include num.html n=n %}</span>
+        <p>{{ d.more_text | escape }}</p>
       </div>
+      {%- endif %}
     </section>
 
-    <!-- 聯繫 CTA -->
-    <section class="cta-band block">
-      <div class="section two-col cta-band__inner">
-        <img class="cta-band__graphic" src="assets/contact-graphic.svg" alt="" width="1440" height="440" />
-        <div>
-          <h2 class="h3">建立屬於您的專案需求</h2>
-          <p class="text-large">若您正在規劃醫療，商業，工業，特殊應用或高人流等公共空間<br />歡迎與德衡聯繫<br />從規劃初期釐清需求<br />協助您從材料、規格、施工到整體系統，找到合適的方向</p>
-        </div>
-        <div>
-          <a class="btn btn--inverse" href="contact.html">專案諮詢<span class="arrow" aria-hidden="true"></span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="section site-footer__main">
-      <div class="site-footer__brand">
-        <img src="assets/dh-icon.png" alt="" width="18" height="28" />
-        <p class="site-footer__name">德衡國際 DEHUNG</p>
-        <p class="site-footer__tagline">讓好的設計，落實成好的工程</p>
-      </div>
-      <div class="site-footer__col">
-        <p class="site-footer__heading">聯絡資訊</p>
-        <address class="site-footer__contact">
-          台北市松山區松江路54號6F-2<br />
-          <a href="tel:+886225238503">+886 25238503</a><br />
-          <a href="mailto:DeHung.Co@gmail.com">DeHung.Co@gmail.com</a>
-        </address>
-      </div>
-      <nav class="site-footer__col" aria-label="頁尾選單">
-        <p class="site-footer__heading">網站導覽</p>
-        <ul>
-          <li><a href="about.html">關於德衡</a></li>
-          <li><a href="solutions.html">服務領域</a></li>
-          <li><a href="products.html">合作品牌</a></li>
-          <li><a href="projects.html">實績案例</a></li>
-          <li><a href="contact.html">聯繫我們</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__col site-footer__social">
-        <p class="site-footer__heading">社群媒體</p>
-        <div class="site-footer__qrs">
-          <a href="https://www.facebook.com/DH.AltroTaiwan" target="_blank" rel="noopener"><img src="assets/social/facebook-qr.svg" alt="德衡國際 Facebook 粉絲專頁 QR code" width="72" height="72" /><span>Facebook</span></a>
-          <a href="https://lin.ee/cMSTwIM" target="_blank" rel="noopener"><img src="assets/social/line-qr.svg" alt="德衡國際 LINE 官方帳號 QR code" width="72" height="72" /><span>LINE</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="site-footer__bar">
-      <div class="section"><p>© 2026 德衡國際 DEHUNG</p></div>
-    </div>
-  </footer>
-  <script src="main.js?v=20261221e"></script>
-</body>
-</html>
+{% include cta.html %}

@@ -1,0 +1,77 @@
+hero:
+  title: 我們合作的品牌
+  text: |-
+    德衡相信，沒有一個品牌適合所有專案
+    我們整合來自不同國際品牌與台灣品牌的產品
+    依照不同需求提供最佳配置
+  slides:
+    - image: /assets/heroes/products-altro.jpg
+      alt: Altro 地材實景：休憩角落前的灰色地坪
+      position: center bottom
+      brand: Altro
+      logo: /assets/brands/altro-reversed.svg
+      logo_wide: false
+    - image: /assets/heroes/products-armstrong-flooring.jpg
+      alt: Armstrong Flooring 石紋地板實景
+      position: center 15%
+      brand: Armstrong Flooring
+      logo: /assets/brands/armstrong-flooring-reversed.svg
+      logo_wide: true
+    - image: /assets/heroes/products-armstrong-ceiling.jpg
+      alt: Armstrong Ceiling 吸音天花板實景
+      position: ""
+      brand: Armstrong Ceiling Solutions
+      logo: /assets/brands/armstrong-ceiling-reversed.png
+      logo_wide: false
+floor:
+  title: 地板
+  link_label: 了解地板系統
+  cards:
+    - name: Altro
+      text: 英國百年安全地材、防滑及醫療空間專業地坪。
+      image: /assets/products/altro.jpg
+      alt: Altro 地材實景：公共建築大廳
+      logo: /assets/brands/altro-reversed.svg
+      logo_wide: false
+      bright: false
+      url: https://www.altro.com/
+    - name: Armstrong
+      text: 全球領先，兼具設計、美觀及涵蓋各式商業空間耐用性的地板系統。
+      image: /assets/products/armstrong.jpg
+      alt: Armstrong 木紋地板實景：居家空間
+      logo: /assets/brands/armstrong-flooring-reversed.svg
+      logo_wide: true
+      bright: false
+      url: https://www.armstrongflooring.com/en-us
+    - name: SPC / PP / LVT
+      text: 依不同預算、施工條件與使用需求，提供更具彈性的配置方案。
+      image: /assets/products/spc-pp-lvt-room.jpg
+      alt: SPC 地板完工實景：機場航廈灰色石紋地坪
+      logo: ""
+      logo_wide: false
+      bright: false
+      url: ""
+ceiling:
+  title: 天花板
+  link_label: 了解天花板系統
+  cards:
+    - name: Armstrong Ceiling
+      text: 商業及公共空間天花系統。
+      image: /assets/products/armstrong-ceiling.jpg
+      alt: Armstrong 木格柵天花實景：餐廳空間
+      logo: /assets/brands/armstrong-ceiling-reversed.png
+      logo_wide: false
+      bright: true
+      url: https://www.armstrongceilings.com/
+wall:
+  title: 牆面
+  link_label: 了解牆面系統
+  cards:
+    - name: ""
+      text: 環球石膏板，日本淺野醫療級牆材
+      image: ""
+      alt: ""
+      logo: ""
+      logo_wide: false
+      bright: false
+      url: ""

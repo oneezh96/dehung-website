@@ -1,0 +1,4 @@
+{%- assign links = "about:關於德衡,solutions:服務領域,products:合作品牌,projects:實績案例,contact:聯繫我們" | split: "," -%}
+{%- for l in links %}{% assign p = l | split: ":" %}
+          <li><a href="{{ p[0] }}.html"{% if include.current == p[0] %} aria-current="page"{% endif %}>{{ p[1] }}</a></li>
+{%- endfor %}

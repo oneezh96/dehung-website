@@ -1,0 +1,62 @@
+hero:
+  image: /assets/home/hero.jpg
+  title: |-
+    讓好的設計
+    落實成好的工程
+  text: |-
+    讓材料、設計與工程真正對話
+    從選材到落地，讓每一個決策都經得起空間的真實使用
+  aside: |-
+    每一個選擇，都關乎
+    性能、安全與長期價值
+  button_products: 探索產品
+  button_contact: 專案諮詢
+services:
+  title: 好的設計，從選材到落地都能完整實現
+  items:
+    - title: 材料選型
+      icon: /assets/icons/materials.svg
+    - title: 規格建議
+      icon: /assets/icons/specs.svg
+    - title: 預算評估
+      icon: /assets/icons/budget.svg
+    - title: 工程介面整合
+      icon: /assets/icons/integration.svg
+    - title: 專案管理
+      icon: /assets/icons/management.svg
+sectors:
+  title: 材料之外，是對場域的理解
+  intro: |-
+    市場不缺好的材料
+    重要的是為不同場域，找到合適的選擇
+  items:
+    - name: 醫療與長照
+      text: 在 24 小時營運的醫療環境中，我們聚焦衛生規範與防滑，守護醫護效率與患者福祉
+      image: /assets/sectors/medical.jpg
+      alt: 無障礙衛浴：止滑地板、扶手與洗澡椅
+      color: medical
+    - name: 公共空間
+      text: 讓公共空間的安全與舒適度被看見，將材料應用轉化為長效的使用者體驗
+      image: /assets/sectors/public.jpg
+      alt: 大學中庭與用餐區的大面積地坪
+      color: public
+    - name: 工業與食品場域
+      text: 針對工業場域，提供高規格的安全與衛生/公安規劃
+      image: /assets/sectors/industrial-food.jpg
+      alt: 餐廳廚房：木作櫥櫃、不鏽鋼工作台與深色地坪
+      color: industrial
+    - name: 公共工程
+      text: 在學校、政府機關或公共空間落實結構安全與應用合理性的長久承諾
+      image: /assets/sectors/civil-works.jpg
+      alt: 衛生牆板、不鏽鋼設備與地面排水的後場空間
+      color: civil
+practice:
+  title: 專案實踐
+  intro: 從場域條件到實際應用
+  category: 醫療空間
+  name: 台北醫院
+  text: 在有限工期與不停業的條件下，施工不只是完成安裝，更需要兼顧院區營運、環境管理與醫療空間的實際需求。
+  button: 查看實績案例
+  link: projects.html#hospital
+  image: /assets/home/case-hospital.jpg
+  alt: 臺北醫院院史走廊，完工後的地坪

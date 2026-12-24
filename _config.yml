@@ -1,0 +1,17 @@
+# Jekyll 設定（GitHub Pages 會用 Jekyll 從 _data/ 的內容產生網頁）
+# 客戶透過 Pages CMS 編輯 _data/*.yml；版型在 _layouts/ 與 _includes/，客戶看不到也改不到
+title: 德衡國際 DEHUNG
+markdown: kramdown
+# 版本號：改了 styles.css 或 main.js 時更新，避免瀏覽器用舊檔
+asset_version: 20261224a
+exclude:
+  - README.md
+  - brands.html
+  - industries.html
+  - "photo for website"
+  - assets/css
+  - assets/js
+  - assets/images
+  - "*.patch"
+  - Gemfile
+  - Gemfile.lock

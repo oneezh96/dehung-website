@@ -1,0 +1,41 @@
+hero:
+  title: |-
+    好的選擇，
+    始於真正理解需求
+  text: |-
+    材料的選擇，不只關乎設計，更牽動
+    性能、規範、施工與長期使用
+  aside: |-
+    從精選的材料與品牌中
+    依據不同專案的需求與條件
+    整合專業諮詢與工程經驗
+    找到兼顧設計與實際使用的解決方案
+  statement: 讓每一個材料決策，都有更完整的考量
+fields:
+  title: 我們服務的場域
+  items:
+    - name: 醫療與長照
+      text: 在 24 小時營運的醫療環境中，我們聚焦衛生規範與防滑，守護醫護效率與患者福祉
+      image: /assets/fields/medical.jpg
+      logo: /assets/brands/altro-reversed.svg
+      color: medical
+    - name: 公共空間
+      text: 讓公共空間的安全與舒適度被看見，將材料應用轉化為長效的使用者體驗
+      image: /assets/fields/public.jpg
+      logo: /assets/brands/altro-reversed.svg
+      color: public
+    - name: 工業與食品場域
+      text: 針對工業場域，提供高規格的安全與衛生/公安規劃
+      image: /assets/fields/industrial-food.jpg
+      logo: /assets/brands/altro-reversed.svg
+      color: industrial
+    - name: 公共工程
+      text: 在學校、政府機關或公共空間落實結構安全與低維修成本的長久承諾
+      image: /assets/fields/civil-works.jpg
+      logo: /assets/brands/altro-reversed.svg
+      color: civil
+    - name: 商業空間
+      text: 在有限預算與工期內打造合乎使用情境的辦公室、店面及相關空間
+      image: /assets/fields/commercial.jpg
+      logo: /assets/brands/altro-reversed.svg
+      color: commercial

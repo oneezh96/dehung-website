@@ -1,0 +1,15 @@
+title: |-
+  討論您的
+  下一個專案
+label_address: Visitor Address
+label_phone: Phone
+label_email: Email
+label_social: Social
+form:
+  note: 為必填欄位
+  name: 姓名
+  company: 公司
+  phone: 電話
+  email: Email
+  message: 需求說明
+  button: 送出需求

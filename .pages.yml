@@ -1,0 +1,343 @@
+# Pages CMS 後台設定（https://app.pagescms.org）
+# 客戶在後台編輯的內容都存在 _data/*.yml，存檔後 GitHub Pages 約 1 分鐘自動更新網站。
+media:
+  input: assets
+  output: /assets
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  # ───────── 共用資訊 ─────────
+  - name: site
+    label: 共用資訊（頁尾・聯絡方式）
+    icon: Settings01
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: name, label: 公司名稱（頁尾）, type: string, required: true }
+      - { name: tagline, label: 標語（頁尾）, type: string }
+      - { name: address, label: 地址（中文）, type: text, required: true }
+      - { name: address_en, label: 地址（英文，顯示在聯繫頁）, type: text }
+      - { name: phone, label: 電話（顯示的文字）, type: string, required: true }
+      - name: phone_link
+        label: 電話（手機點擊撥號用）
+        type: string
+        description: 含國碼的完整號碼，例如 +886 2 2523 8503
+      - name: email
+        label: Email（顯示與點擊寄信用）
+        type: string
+        description: 只改網頁上顯示的信箱。聯繫表單的收件信箱另外設定，如需更換請聯絡網站設計師。
+      - { name: facebook_url, label: Facebook 粉專網址, type: string }
+      - name: facebook_qr
+        label: Facebook QR code
+        type: image
+        description: 更換 Facebook 網址時，記得一起換 QR code 圖片。
+      - { name: line_url, label: LINE 官方帳號網址, type: string }
+      - name: line_qr
+        label: LINE QR code
+        type: image
+        description: 更換 LINE 網址時，記得一起換 QR code 圖片。
+      - { name: copyright, label: 版權文字（頁尾最下方）, type: string }
+      - name: cta
+        label: 各頁底部「專案諮詢」深藍區塊
+        type: object
+        fields:
+          - { name: title, label: 標題, type: string }
+          - { name: text, label: 內文, type: text, description: 按 Enter 換行，網頁上也會換行。 }
+          - { name: button, label: 按鈕文字, type: string }
+
+  # ───────── 首頁 ─────────
+  - name: home
+    label: 首頁
+    icon: Home01
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: hero
+        label: 主視覺（第一個畫面）
+        type: object
+        fields:
+          - { name: image, label: 背景大圖, type: image, description: 建議橫式、寬 2400px 左右的照片 }
+          - { name: title, label: 大標題, type: text, description: 按 Enter 換行 }
+          - { name: text, label: 左下文字, type: text }
+          - { name: aside, label: 右下文字, type: text }
+          - { name: button_products, label: 按鈕：探索產品（文字）, type: string }
+          - { name: button_contact, label: 按鈕：專案諮詢（文字）, type: string }
+      - name: services
+        label: 服務流程
+        type: object
+        fields:
+          - { name: title, label: 標題, type: string }
+          - name: items
+            label: 服務項目
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {title}" } }
+            fields:
+              - { name: title, label: 名稱, type: string, required: true }
+              - { name: icon, label: 圖示, type: image }
+      - name: sectors
+        label: 場域（左圖右文切換）
+        type: object
+        fields:
+          - { name: title, label: 標題, type: string }
+          - { name: intro, label: 引言, type: text }
+          - name: items
+            label: 場域項目
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {name}" } }
+            fields:
+              - { name: name, label: 名稱, type: string, required: true }
+              - { name: text, label: 說明, type: text }
+              - { name: image, label: 照片, type: image }
+              - { name: alt, label: 照片描述, type: string, description: 簡短描述照片內容，給視障者與搜尋引擎看 }
+              - name: color
+                label: 照片載入前的底色
+                type: select
+                options:
+                  values:
+                    - { value: medical, label: 淺灰 }
+                    - { value: public, label: 灰 }
+                    - { value: industrial, label: 深藍 }
+                    - { value: civil, label: 白 }
+      - name: practice
+        label: 專案實踐
+        type: object
+        fields:
+          - { name: title, label: 標題, type: string }
+          - { name: intro, label: 引言, type: text }
+          - { name: category, label: 分類（小字）, type: string }
+          - { name: name, label: 案例名稱, type: string }
+          - { name: text, label: 說明, type: text }
+          - { name: button, label: 按鈕文字, type: string }
+          - name: link
+            label: 按鈕連結
+            type: string
+            description: 連到實績案例頁的某個案例：projects.html#案例的網址代號，例如 projects.html#hospital
+          - { name: image, label: 照片, type: image }
+          - { name: alt, label: 照片描述, type: string }
+
+  # ───────── 關於德衡 ─────────
+  - name: about
+    label: 關於德衡
+    icon: Building03
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: hero
+        label: 主視覺（第一個畫面）
+        type: object
+        fields:
+          - { name: title, label: 大標題, type: text, description: 按 Enter 換行 }
+          - { name: text, label: 左下文字, type: text }
+          - { name: aside, label: 右下文字, type: text }
+          - { name: statement, label: 右下強調句, type: text }
+      - name: fields
+        label: 我們服務的場域（展開式大圖）
+        type: object
+        fields:
+          - { name: title, label: 標題, type: string }
+          - name: items
+            label: 場域項目
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {name}" } }
+            fields:
+              - { name: name, label: 名稱, type: string, required: true }
+              - { name: text, label: 說明, type: text }
+              - { name: image, label: 照片, type: image }
+              - { name: logo, label: 右下角品牌 logo（白色版本，可留空）, type: image }
+              - name: color
+                label: 收合時的色塊
+                type: select
+                options:
+                  values:
+                    - { value: medical, label: 淺灰（深色字） }
+                    - { value: public, label: 灰（白色字） }
+                    - { value: industrial, label: 深藍（白色字） }
+                    - { value: civil, label: 白（深色字） }
+
+  # ───────── 服務領域 ─────────
+  - name: solutions
+    label: 服務領域
+    icon: Layers01
+    type: file
+    path: _data/solutions.yml
+    fields:
+      - name: hero
+        label: 主視覺（第一個畫面）
+        type: object
+        fields:
+          - { name: image, label: 背景大圖, type: image }
+          - { name: kicker, label: 大標題上方小字, type: string, list: true }
+          - { name: title, label: 大標題, type: string }
+      - { name: card_more, label: 系統卡片連結文字, type: string }
+      - name: systems
+        label: 系統
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {name}" } }
+        fields:
+          - { name: anchor, label: 網址代號, type: string, hidden: true }
+          - { name: name, label: 名稱, type: string, required: true }
+          - { name: icon, label: 卡片圖示, type: image }
+          - { name: image, label: 照片, type: image, description: 留空時會顯示灰色色塊 }
+          - { name: alt, label: 照片描述, type: string }
+          - name: position
+            label: 照片顯示位置（進階，可留空）
+            type: string
+            description: 照片被裁切時，調整要顯示的部分。例如 center top（上方）、center bottom（下方）、center 30%
+          - { name: text, label: 說明, type: text, description: 空一行會分成新的段落 }
+
+  # ───────── 合作品牌 ─────────
+  - name: products
+    label: 合作品牌
+    icon: Tag01
+    type: file
+    path: _data/products.yml
+    fields:
+      - name: hero
+        label: 主視覺（輪播）
+        type: object
+        fields:
+          - { name: title, label: 大標題, type: text }
+          - { name: text, label: 說明, type: text }
+          - name: slides
+            label: 輪播照片
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {brand}" } }
+            fields:
+              - { name: image, label: 照片, type: image, required: true }
+              - { name: alt, label: 照片描述, type: string }
+              - { name: position, label: 照片顯示位置（進階，可留空）, type: string, description: "例如 center top、center bottom、center 30%" }
+              - { name: brand, label: 品牌名稱, type: string }
+              - { name: logo, label: 品牌 logo（白色版本）, type: image }
+              - { name: logo_wide, label: Logo 是細長的橫向文字, type: boolean, description: 勾選後 logo 會縮小高度，視覺大小才會和其他 logo 一致 }
+      - name: floor
+        label: 地板
+        type: object
+        fields:
+          - { name: title, label: 分類標題, type: string }
+          - { name: link_label, label: 右上連結文字, type: string }
+          - name: cards
+            label: 品牌卡片
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {name} {text}" } }
+            fields:
+              - { name: name, label: 品牌名稱, type: string }
+              - { name: text, label: 說明, type: text }
+              - { name: image, label: 照片, type: image, description: 留空時會顯示灰色色塊 }
+              - { name: alt, label: 照片描述, type: string }
+              - { name: logo, label: 品牌 logo（白色版本，可留空）, type: image }
+              - { name: logo_wide, label: Logo 是細長的橫向文字, type: boolean }
+              - { name: bright, label: 照片很亮（加深 logo 後方的陰影）, type: boolean }
+              - { name: url, label: 品牌官網網址（可留空）, type: string, description: "填寫後會顯示「前往 品牌名稱 官網」連結" }
+      - name: ceiling
+        label: 天花板
+        type: object
+        fields:
+          - { name: title, label: 分類標題, type: string }
+          - { name: link_label, label: 右上連結文字, type: string }
+          - name: cards
+            label: 品牌卡片
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {name} {text}" } }
+            fields:
+              - { name: name, label: 品牌名稱, type: string }
+              - { name: text, label: 說明, type: text }
+              - { name: image, label: 照片, type: image, description: 留空時會顯示灰色色塊 }
+              - { name: alt, label: 照片描述, type: string }
+              - { name: logo, label: 品牌 logo（白色版本，可留空）, type: image }
+              - { name: logo_wide, label: Logo 是細長的橫向文字, type: boolean }
+              - { name: bright, label: 照片很亮（加深 logo 後方的陰影）, type: boolean }
+              - { name: url, label: 品牌官網網址（可留空）, type: string, description: "填寫後會顯示「前往 品牌名稱 官網」連結" }
+      - name: wall
+        label: 牆面
+        type: object
+        fields:
+          - { name: title, label: 分類標題, type: string }
+          - { name: link_label, label: 右上連結文字, type: string }
+          - name: cards
+            label: 品牌卡片
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {name} {text}" } }
+            fields:
+              - { name: name, label: 品牌名稱, type: string }
+              - { name: text, label: 說明, type: text }
+              - { name: image, label: 照片, type: image, description: 留空時會顯示灰色色塊 }
+              - { name: alt, label: 照片描述, type: string }
+              - { name: logo, label: 品牌 logo（白色版本，可留空）, type: image }
+              - { name: logo_wide, label: Logo 是細長的橫向文字, type: boolean }
+              - { name: bright, label: 照片很亮（加深 logo 後方的陰影）, type: boolean }
+              - { name: url, label: 品牌官網網址（可留空）, type: string, description: "填寫後會顯示「前往 品牌名稱 官網」連結" }
+
+  # ───────── 實績案例 ─────────
+  - name: projects
+    label: 實績案例
+    icon: Briefcase01
+    type: file
+    path: _data/projects.yml
+    fields:
+      - name: hero
+        label: 主視覺（第一個畫面）
+        type: object
+        fields:
+          - { name: image, label: 背景大圖, type: image }
+          - { name: title, label: 大標題, type: text }
+          - { name: text, label: 左下文字, type: text }
+          - { name: aside, label: 右下文字, type: text }
+      - name: cases
+        label: 案例
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {name}" } }
+        fields:
+          - { name: name, label: 案例名稱, type: string, required: true }
+          - { name: tag, label: 分類（名稱上方小字）, type: string, description: 例如：醫療空間 / 地坪工程 }
+          - name: photos
+            label: 照片（可多張，會自動輪播）
+            type: object
+            list: { collapsible: { collapsed: true, summary: "照片 {index}" } }
+            fields:
+              - { name: image, label: 照片, type: image, required: true }
+              - { name: alt, label: 照片描述, type: string }
+              - { name: position, label: 照片顯示位置（進階，可留空）, type: string, description: "例如 center top、center bottom、center 30%" }
+          - { name: lead, label: 左側引言, type: text }
+          - name: meta
+            label: 案例資訊
+            type: object
+            list: true
+            fields:
+              - { name: label, label: 項目, type: string, description: 例如：場域、工程項目 }
+              - { name: value, label: 內容, type: string }
+          - { name: text, label: 說明, type: text }
+          - name: anchor
+            label: 網址代號（英文，可留空）
+            type: string
+            pattern: "^[a-z0-9-]*$"
+            description: 用來從首頁直接連到這個案例，只能用英文小寫、數字和 -，例如 hospital
+      - { name: more_text, label: 列表最後一行文字, type: string, description: 例如「更多案例陸續更新」，留空就不顯示 }
+
+  # ───────── 聯繫我們 ─────────
+  - name: contact
+    label: 聯繫我們
+    icon: Mail01
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: title, label: 大標題, type: text }
+      - { name: label_address, label: 標籤：地址, type: string }
+      - { name: label_phone, label: 標籤：電話, type: string }
+      - { name: label_email, label: 標籤：Email, type: string }
+      - { name: label_social, label: 標籤：社群, type: string }
+      - name: form
+        label: 表單文字
+        type: object
+        fields:
+          - { name: note, label: 必填說明, type: string }
+          - { name: name, label: 欄位：姓名, type: string }
+          - { name: company, label: 欄位：公司, type: string }
+          - { name: phone, label: 欄位：電話, type: string }
+          - { name: email, label: 欄位：Email, type: string }
+          - { name: message, label: 欄位：需求說明, type: string }
+          - { name: button, label: 送出按鈕, type: string }

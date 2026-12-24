@@ -1,58 +1,37 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- 預覽階段：不讓搜尋引擎收錄。正式上線時刪除這一行，並把 robots.txt 改成允許 -->
-  <meta name="robots" content="noindex, nofollow" />
-  <title>聯繫我們 | 德衡國際 DEHUNG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221e" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="section site-header__inner">
-      <a class="site-logo" href="index.html"><img src="assets/dh-icon.png" alt="德衡國際 DEHUNG 首頁" width="26" height="40" /></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="主選單">
-        <ul class="site-nav__list">
-          <li><a href="about.html">關於德衡</a></li>
-          <li><a href="solutions.html">服務領域</a></li>
-          <li><a href="products.html">合作品牌</a></li>
-          <li><a href="projects.html">實績案例</a></li>
-          <li><a href="contact.html" aria-current="page">聯繫我們</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
+---
+layout: default
+title: 聯繫我們
+nav: contact
+---
+{%- assign d = site.data.contact -%}
+{%- assign s = site.data.site -%}
+{%- assign f = d.form -%}
+    <!-- 文字在 _data/contact.yml，地址、電話、Email、社群連結在 _data/site.yml（客戶從 Pages CMS 編輯）。
+         表單收件信箱固定寫在下方 data-endpoint，不開放客戶修改：換信箱要重新到 FormSubmit 啟用。 -->
     <!-- 左：深藍面板（延續各頁底部的聯繫區塊），右：表單。表單在第一個畫面就看得到 -->
     <section class="contact">
       <div class="contact__panel">
         <img class="contact__graphic" src="assets/contact-graphic.svg" alt="" width="1440" height="440" />
         <div class="contact__intro">
-          <h1 class="h1">討論您的<br />下一個專案</h1>
+          <h1 class="h1">{% include text.html t=d.title %}</h1>
           <dl class="contact__info">
             <div>
-              <dt>Visitor Address</dt>
-              <dd>台北市松山區松江路54號6F-2<br />No. 54, 6F, Song Jiang Road, SongShan Dist, Taipei City</dd>
+              <dt>{{ d.label_address | escape }}</dt>
+              <dd>{% include text.html t=s.address %}{% if s.address_en and s.address_en != "" %}<br />{% include text.html t=s.address_en %}{% endif %}</dd>
             </div>
             <div>
-              <dt>Phone</dt>
-              <dd><a href="tel:+886225238503">+886 25238503</a></dd>
+              <dt>{{ d.label_phone | escape }}</dt>
+              <dd><a href="tel:{{ s.phone_link | remove: ' ' | remove: '-' }}">{{ s.phone | escape }}</a></dd>
             </div>
             <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:DeHung.Co@gmail.com">DeHung.Co@gmail.com</a></dd>
+              <dt>{{ d.label_email | escape }}</dt>
+              <dd><a href="mailto:{{ s.email | strip }}">{{ s.email | escape }}</a></dd>
             </div>
             <div>
-              <dt>Social</dt>
+              <dt>{{ d.label_social | escape }}</dt>
               <dd class="contact__social">
-                <a class="contact__link" href="https://www.facebook.com/DH.AltroTaiwan" target="_blank" rel="noopener"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M15.5 7.5h-1.8c-1.6 0-2.4.9-2.4 2.4V21M8.8 12.6h6.2"/></svg><span>Facebook</span></a>
-                <a class="contact__link" href="https://lin.ee/cMSTwIM" target="_blank" rel="noopener"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5.2 0-9.2 3.3-9.2 7.4 0 3.6 3.2 6.6 7.4 7.3l-.5 2.8 4.5-2.9c4-.8 7-3.7 7-7.2C21.2 6.3 17.2 3 12 3z"/><path class="contact__icon-type" d="M6.9 8.7v3.6h1.8M9.9 8.7v3.6M11.5 12.3V8.7l2.6 3.6V8.7M17.4 8.7h-1.8v3.6h1.8M15.6 10.5h1.6"/></svg><span>LINE</span></a>
+                <a class="contact__link" href="{{ s.facebook_url }}" target="_blank" rel="noopener"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M15.5 7.5h-1.8c-1.6 0-2.4.9-2.4 2.4V21M8.8 12.6h6.2"/></svg><span>Facebook</span></a>
+                <a class="contact__link" href="{{ s.line_url }}" target="_blank" rel="noopener"><svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-5.2 0-9.2 3.3-9.2 7.4 0 3.6 3.2 6.6 7.4 7.3l-.5 2.8 4.5-2.9c4-.8 7-3.7 7-7.2C21.2 6.3 17.2 3 12 3z"/><path class="contact__icon-type" d="M6.9 8.7v3.6h1.8M9.9 8.7v3.6M11.5 12.3V8.7l2.6 3.6V8.7M17.4 8.7h-1.8v3.6h1.8M15.6 10.5h1.6"/></svg><span>LINE</span></a>
               </dd>
             </div>
           </dl>
@@ -67,78 +46,36 @@
           <input type="hidden" name="_template" value="table" />
           <!-- 防垃圾信：真人看不到這一欄，機器人填了就不寄出 -->
           <input class="contact-form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <p class="contact-form__note"><span aria-hidden="true">*</span> 為必填欄位</p>
+          <p class="contact-form__note"><span aria-hidden="true">*</span> {{ f.note | escape }}</p>
           <div class="field">
-            <label for="f-name">姓名 <span aria-hidden="true">*</span></label>
+            <label for="f-name">{{ f.name | escape }} <span aria-hidden="true">*</span></label>
             <input id="f-name" name="name" required aria-required="true" aria-describedby="f-name-error" type="text" autocomplete="name" />
             <p class="field__error" id="f-name-error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="f-company">公司</label>
+            <label for="f-company">{{ f.company | escape }}</label>
             <input id="f-company" name="company" aria-describedby="f-company-error" type="text" autocomplete="organization" />
             <p class="field__error" id="f-company-error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="f-phone">電話</label>
+            <label for="f-phone">{{ f.phone | escape }}</label>
             <input id="f-phone" name="phone" aria-describedby="f-phone-error" type="tel" autocomplete="tel" />
             <p class="field__error" id="f-phone-error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="f-email">Email <span aria-hidden="true">*</span></label>
+            <label for="f-email">{{ f.email | escape }} <span aria-hidden="true">*</span></label>
             <input id="f-email" name="email" required aria-required="true" aria-describedby="f-email-error" type="email" autocomplete="email" />
             <p class="field__error" id="f-email-error" aria-live="polite"></p>
           </div>
           <div class="field field--full">
-            <label for="f-message">需求說明 <span aria-hidden="true">*</span></label>
+            <label for="f-message">{{ f.message | escape }} <span aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" required aria-required="true" aria-describedby="f-message-error"></textarea>
             <p class="field__error" id="f-message-error" aria-live="polite"></p>
           </div>
           <div class="contact-form__actions">
-            <button class="btn btn--primary" type="submit">送出需求<span class="arrow" aria-hidden="true"></span></button>
+            <button class="btn btn--primary" type="submit">{{ f.button | escape }}<span class="arrow" aria-hidden="true"></span></button>
             <p class="contact-form__status" role="status" aria-live="polite"></p>
           </div>
         </form>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="section site-footer__main">
-      <div class="site-footer__brand">
-        <img src="assets/dh-icon.png" alt="" width="18" height="28" />
-        <p class="site-footer__name">德衡國際 DEHUNG</p>
-        <p class="site-footer__tagline">讓好的設計，落實成好的工程</p>
-      </div>
-      <div class="site-footer__col">
-        <p class="site-footer__heading">聯絡資訊</p>
-        <address class="site-footer__contact">
-          台北市松山區松江路54號6F-2<br />
-          <a href="tel:+886225238503">+886 25238503</a><br />
-          <a href="mailto:DeHung.Co@gmail.com">DeHung.Co@gmail.com</a>
-        </address>
-      </div>
-      <nav class="site-footer__col" aria-label="頁尾選單">
-        <p class="site-footer__heading">網站導覽</p>
-        <ul>
-          <li><a href="about.html">關於德衡</a></li>
-          <li><a href="solutions.html">服務領域</a></li>
-          <li><a href="products.html">合作品牌</a></li>
-          <li><a href="projects.html">實績案例</a></li>
-          <li><a href="contact.html">聯繫我們</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__col site-footer__social">
-        <p class="site-footer__heading">社群媒體</p>
-        <div class="site-footer__qrs">
-          <a href="https://www.facebook.com/DH.AltroTaiwan" target="_blank" rel="noopener"><img src="assets/social/facebook-qr.svg" alt="德衡國際 Facebook 粉絲專頁 QR code" width="72" height="72" /><span>Facebook</span></a>
-          <a href="https://lin.ee/cMSTwIM" target="_blank" rel="noopener"><img src="assets/social/line-qr.svg" alt="德衡國際 LINE 官方帳號 QR code" width="72" height="72" /><span>LINE</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="site-footer__bar">
-      <div class="section"><p>© 2026 德衡國際 DEHUNG</p></div>
-    </div>
-  </footer>
-  <script src="main.js?v=20261221e"></script>
-</body>
-</html>

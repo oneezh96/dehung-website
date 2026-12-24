@@ -1,0 +1,67 @@
+{%- assign site_info = site.data.site -%}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 預覽階段：不讓搜尋引擎收錄。正式上線時刪除這一行，並把 robots.txt 改成允許 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{% if page.nav %}{{ page.title }} | {% endif %}德衡國際 DEHUNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v={{ site.asset_version }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="section site-header__inner">
+      <a class="site-logo" href="index.html"><img src="assets/dh-icon.png" alt="德衡國際 DEHUNG 首頁" width="26" height="40" />{% if page.logo_name %}<span class="site-logo__name" aria-hidden="true"><span class="site-logo__zh">德衡國際</span><span class="site-logo__en"><span>D</span><span>E</span><span>H</span><span>U</span><span>N</span><span>G</span></span></span>{% endif %}</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="site-nav__list">
+          {%- include nav-links.html current=page.nav %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="section site-footer__main">
+      <div class="site-footer__brand">
+        <img src="assets/dh-icon.png" alt="" width="18" height="28" />
+        <p class="site-footer__name">{{ site_info.name | escape }}</p>
+        <p class="site-footer__tagline">{{ site_info.tagline | escape }}</p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__heading">聯絡資訊</p>
+        <address class="site-footer__contact">
+          {% include text.html t=site_info.address %}<br />
+          <a href="tel:{{ site_info.phone_link | remove: ' ' | remove: '-' }}">{{ site_info.phone | escape }}</a><br />
+          <a href="mailto:{{ site_info.email | strip }}">{{ site_info.email | escape }}</a>
+        </address>
+      </div>
+      <nav class="site-footer__col" aria-label="頁尾選單">
+        <p class="site-footer__heading">網站導覽</p>
+        <ul>
+          {%- include nav-links.html %}
+        </ul>
+      </nav>
+      <div class="site-footer__col site-footer__social">
+        <p class="site-footer__heading">社群媒體</p>
+        <div class="site-footer__qrs">
+          <a href="{{ site_info.facebook_url }}" target="_blank" rel="noopener"><img src="{{ site_info.facebook_qr | relative_url }}" alt="德衡國際 Facebook 粉絲專頁 QR code" width="72" height="72" /><span>Facebook</span></a>
+          <a href="{{ site_info.line_url }}" target="_blank" rel="noopener"><img src="{{ site_info.line_qr | relative_url }}" alt="德衡國際 LINE 官方帳號 QR code" width="72" height="72" /><span>LINE</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bar">
+      <div class="section"><p>{{ site_info.copyright | escape }}</p></div>
+    </div>
+  </footer>
+  <script src="main.js?v={{ site.asset_version }}"></script>
+</body>
+</html>

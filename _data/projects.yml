@@ -1,0 +1,37 @@
+hero:
+  image: /assets/heroes/projects.jpg
+  title: |-
+    從規劃
+    到完整實踐
+  text: |-
+    每一個專案，都是不同需求的整合
+    德衡參與的不只是材料供應
+    更多時候，我們投入的是前期規劃、整合及現場管理
+  aside: |-
+    我們希望每一個完成的空間
+    都能兼顧美觀、安全與長期使用價值
+cases:
+  - anchor: hospital
+    tag: 醫療空間 / 地坪工程
+    name: 醫院
+    photos:
+      - image: /assets/projects/hospital-1.jpg
+        alt: 臺北醫院院史走廊，完工後的地坪
+        position: ""
+      - image: /assets/projects/hospital-2.jpg
+        alt: 臺北醫院行政區走廊，完工後的地坪
+        position: center 30%
+      - image: /assets/projects/hospital-3.jpg
+        alt: 臺北醫院樓梯，完工後的地坪與防滑踏步條
+        position: ""
+    lead: |-
+      在有限工期與不停業的條件下
+      施工不只是完成安裝
+      更需要兼顧院區營運、環境管理與醫療空間的實際需求
+    meta:
+      - label: 場域
+        value: 醫療空間
+      - label: 工程項目
+        value: 地坪工程
+    text: 協助醫療空間地坪更新工程，在不中斷院區營運的前提下完成施工，兼顧施工效率、環境管理及醫療空間需求。
+more_text: 更多案例陸續更新
